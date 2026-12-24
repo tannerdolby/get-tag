@@ -83,4 +83,4 @@ function getTag(tag: string, textContentOrOptions?: string | Options | null, att
   return `${openingTag}${textContent || ''}${closingTag}`;
 }
 
-module.exports = getTag;
+export = getTag;
