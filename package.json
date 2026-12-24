@@ -15,7 +15,7 @@
   "types": "./dist/get-tag.d.ts",
   "repository": {
     "type": "git",
-    "url": "git@github.com:tannerdolby/get-tag.git"
+    "url": "git+ssh://git@github.com/tannerdolby/get-tag.git"
   },
   "homepage": "https://github.com/tannerdolby/get-tag#readme",
   "bugs": {
