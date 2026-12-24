@@ -39,7 +39,13 @@ describe('getTag module', () => {
 
   it('should create <h1> tag', () => {
     expect(getTag('h1', 'Some Heading')).toBe('<h1>Some Heading</h1>');
-  })
+  });
+
+  it('should normalize tag names to lowercase', () => {
+    expect(getTag('TITLE', 'Test Title')).toBe(
+      '<title>Test Title</title>'
+    );
+  });
 
   it('should create empty non self closing tag', () => {
     expect(getTag('title')).toBe('<title></title>');
@@ -53,6 +59,58 @@ describe('getTag module', () => {
     expect(getTag('img', null, null, true, true)).toBe('<img />');
   });
 
+  it('should create an explicitly self closing non-void tag', () => {
+    expect(getTag('div', null, null, true)).toBe('<div>');
+  });
+
+  it('should create an explicitly self closing non-void tag with a trailing slash', () => {
+    expect(getTag('div', {
+      selfClosing: true,
+      trailingSlash: true
+    })).toBe('<div />');
+  });
+
+  it('should create a tag using an options object', () => {
+    expect(getTag('a', {
+      textContent: 'Bug Saves The World',
+      attributes: { href: 'foo' }
+    })).toBe('<a href="foo">Bug Saves The World</a>');
+  });
+
+  it('should create an empty tag from an empty options object', () => {
+    expect(getTag('title', {})).toBe('<title></title>');
+  });
+
+  it('should ignore trailing slash without self closing', () => {
+    expect(getTag('div', {
+      textContent: 'foo',
+      trailingSlash: true
+    })).toBe('<div>foo</div>');
+  });
+
+  it('should ignore text content for an explicitly self closing options object', () => {
+    expect(getTag('div', {
+      textContent: 'foo',
+      attributes: { class: 'bar' },
+      selfClosing: true
+    })).toBe('<div class="bar">');
+  });
+
+  it('should create a self closing tag with all options', () => {
+    expect(getTag('div', {
+      textContent: 'foo',
+      attributes: { class: 'bar' },
+      selfClosing: true,
+      trailingSlash: true
+    })).toBe('<div class="bar" />');
+  });
+
+  it('should create a tag with a boolean attribute', () => {
+    expect(getTag('input', null, { disabled: true })).toBe(
+      '<input disabled="true">'
+    );
+  });
+
   it('should throw error when a tag name is not provided', () => {
     const getTagMock = () => getTag();
     expect(getTagMock).toThrow(
@@ -61,16 +119,16 @@ describe('getTag module', () => {
   });
 
   it('should throw error when provided an invalid tag parameter', () => {
-    let mocks = [
-      getTagMock = () => getTag(123),
-      getTagMockTwo = () => getTag(['foo', 'bar']),
-      getTagMockThree = () => getTag(false)
+    const mocks = [
+      () => getTag(123),
+      () => getTag(['foo', 'bar']),
+      () => getTag(false)
     ];
 
     mocks.forEach(mock => {
       expect(mock).toThrow(
         'Invalid HTML tag name. The first parameter `tag` is required and must be a string'
-      )
+      );
     });
   });
 });

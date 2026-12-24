@@ -20,6 +20,22 @@ console.log(getTag('a', 'Some Link', {href: 'foo.com'}));
 
 console.log(getTag('meta', null, {name: 'author', content: 'foo'}));
 // <meta name="author" content="foo">
+
+console.log(getTag('a', {
+  textContent: 'Some Link',
+  attributes: { href: 'foo.com' }
+}));
+// <a href="foo.com">Some Link</a>
+
+console.log(getTag('div', {
+  selfClosing: true,
+  trailingSlash: true
+}));
+// <div />
 ```
 
 If the provided HTML tag name is included in the [void-elements](https://www.w3.org/TR/2011/WD-html-markup-20110113/syntax.html#void-elements) list, then `selfClosing` will be set to `true`.
+
+The second argument can also be an options object containing `textContent`,
+`attributes`, `selfClosing`, and `trailingSlash`. The positional API remains
+supported for backwards compatibility.

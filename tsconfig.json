@@ -4,6 +4,9 @@
       "module": "commonjs",
       "strict": true, 
       "declaration": true,
+      "lib": ["es2016"],
+      "types": ["node"],
+      "rootDir": "./src",
       "outDir": "./dist"
     },
     "exclude": [
