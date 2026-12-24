@@ -105,6 +105,27 @@ describe('getTag module', () => {
     })).toBe('<div class="bar" />');
   });
 
+  it('should ignore missing, empty, or invalid options attributes', () => {
+    expect(getTag('p', {
+      textContent: 'foo',
+    })).toBe('<p>foo</p>');
+
+    expect(getTag('p', {
+      textContent: 'foo',
+      attributes: {},
+    })).toBe('<p>foo</p>');
+
+    expect(getTag('p', {
+      textContent: 'foo',
+      attributes: null,
+    })).toBe('<p>foo</p>');
+
+    expect(getTag('p', {
+      textContent: 'foo',
+      attributes: 'invalid',
+    })).toBe('<p>foo</p>');
+  });
+
   it('should create a tag with a boolean attribute', () => {
     expect(getTag('input', null, { disabled: true })).toBe(
       '<input disabled="true">'
