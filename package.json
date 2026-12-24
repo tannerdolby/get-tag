@@ -1,11 +1,10 @@
 {
   "name": "get-tag",
-  "version": "0.1.10",
+  "version": "0.2.0",
   "description": "Create HTML tag strings on the fly.",
   "main": "./dist/get-tag.js",
   "scripts": {
     "build": "tsc",
-    "dev": "node ./dist/get-tag.js",
     "test": "npm run build && jest"
   },
   "files": [
@@ -16,7 +15,7 @@
   "types": "./dist/get-tag.d.ts",
   "repository": {
     "type": "git",
-    "url": "git@github.com:tannerdolby/get-tag.git"
+    "url": "git+ssh://git@github.com/tannerdolby/get-tag.git"
   },
   "homepage": "https://github.com/tannerdolby/get-tag#readme",
   "bugs": {
@@ -32,7 +31,12 @@
   "author": "Tanner Dolby",
   "license": "MIT",
   "devDependencies": {
-    "jest": "^27.5.1",
-    "typescript": "^4.6.3"
+    "@types/node": "^26.6.12",
+    "jest": "30.5.2",
+    "typescript": "^7.1.2"
+  },
+  "overrides": {
+    "glob": "14.0.6",
+    "minimatch": "11.0.10"
   }
 }
